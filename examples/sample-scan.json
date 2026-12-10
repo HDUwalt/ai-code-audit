@@ -1,0 +1,2276 @@
+{
+  "version": "1.188.0",
+  "results": [
+    {
+      "check_id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+      "path": "check_jeecgenv.py",
+      "start": {
+        "line": 10,
+        "col": 44,
+        "offset": 233
+      },
+      "end": {
+        "line": 10,
+        "col": 48,
+        "offset": 237
+      },
+      "extra": {
+        "message": "Found 'subprocess' function 'run' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.",
+        "fix": "False",
+        "metadata": {
+          "source-rule-url": "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+          "owasp": [
+            "A01:2017 - Injection",
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "cwe": [
+            "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+          ],
+          "references": [
+            "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+            "https://docs.python.org/3/library/subprocess.html"
+          ],
+          "category": "security",
+          "technology": [
+            "python"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "secure default"
+          ],
+          "likelihood": "HIGH",
+          "impact": "LOW",
+          "confidence": "MEDIUM",
+          "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+          "vulnerability_class": [
+            "Command Injection"
+          ],
+          "source": "https://semgrep.dev/r/python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+          "shortlink": "https://sg.run/J92w"
+        },
+        "severity": "ERROR",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+      "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\Md5Util.java",
+      "start": {
+        "line": 36,
+        "col": 49,
+        "offset": 886
+      },
+      "end": {
+        "line": 36,
+        "col": 54,
+        "offset": 891
+      },
+      "extra": {
+        "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use HMAC instead.",
+        "fix": "\"SHA-512\"",
+        "metadata": {
+          "functional-categories": [
+            "crypto::search::hash-algorithm::java.security"
+          ],
+          "owasp": [
+            "A03:2017 - Sensitive Data Exposure",
+            "A02:2021 - Cryptographic Failures",
+            "A04:2025 - Cryptographic Failures"
+          ],
+          "cwe": [
+            "CWE-328: Use of Weak Hash"
+          ],
+          "source-rule-url": "https://find-sec-bugs.github.io/bugs.htm#WEAK_MESSAGE_DIGEST_MD5",
+          "category": "security",
+          "technology": [
+            "java"
+          ],
+          "references": [
+            "https://owasp.org/Top10/A02_2021-Cryptographic_Failures"
+          ],
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "MEDIUM",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+          "vulnerability_class": [
+            "Insecure Hashing Algorithm"
+          ],
+          "source": "https://semgrep.dev/r/java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+          "shortlink": "https://sg.run/ryJn"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "java.spring.security.audit.spring-sqli.spring-sqli",
+      "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\dynamic\\db\\DynamicDBUtil.java",
+      "start": {
+        "line": 152,
+        "col": 47,
+        "offset": 5923
+      },
+      "end": {
+        "line": 152,
+        "col": 50,
+        "offset": 5926
+      },
+      "extra": {
+        "message": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement) instead. You can obtain a PreparedStatement using 'connection.prepareStatement'.",
+        "metadata": {
+          "cwe": [
+            "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+          ],
+          "category": "security",
+          "technology": [
+            "spring"
+          ],
+          "owasp": [
+            "A01:2017 - Injection",
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "references": [
+            "https://owasp.org/Top10/A03_2021-Injection"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "MEDIUM",
+          "impact": "MEDIUM",
+          "confidence": "MEDIUM",
+          "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+          "vulnerability_class": [
+            "SQL Injection"
+          ],
+          "source": "https://semgrep.dev/r/java.spring.security.audit.spring-sqli.spring-sqli",
+          "shortlink": "https://sg.run/1Z3x"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "java.spring.security.audit.spring-sqli.spring-sqli",
+      "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\dynamic\\db\\DynamicDBUtil.java",
+      "start": {
+        "line": 154,
+        "col": 47,
+        "offset": 5992
+      },
+      "end": {
+        "line": 154,
+        "col": 50,
+        "offset": 5995
+      },
+      "extra": {
+        "message": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement) instead. You can obtain a PreparedStatement using 'connection.prepareStatement'.",
+        "metadata": {
+          "cwe": [
+            "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+          ],
+          "category": "security",
+          "technology": [
+            "spring"
+          ],
+          "owasp": [
+            "A01:2017 - Injection",
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "references": [
+            "https://owasp.org/Top10/A03_2021-Injection"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "MEDIUM",
+          "impact": "MEDIUM",
+          "confidence": "MEDIUM",
+          "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+          "vulnerability_class": [
+            "SQL Injection"
+          ],
+          "source": "https://semgrep.dev/r/java.spring.security.audit.spring-sqli.spring-sqli",
+          "shortlink": "https://sg.run/1Z3x"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "java.spring.security.audit.spring-sqli.spring-sqli",
+      "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\dynamic\\db\\DynamicDBUtil.java",
+      "start": {
+        "line": 245,
+        "col": 46,
+        "offset": 9456
+      },
+      "end": {
+        "line": 245,
+        "col": 49,
+        "offset": 9459
+      },
+      "extra": {
+        "message": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement) instead. You can obtain a PreparedStatement using 'connection.prepareStatement'.",
+        "metadata": {
+          "cwe": [
+            "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+          ],
+          "category": "security",
+          "technology": [
+            "spring"
+          ],
+          "owasp": [
+            "A01:2017 - Injection",
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "references": [
+            "https://owasp.org/Top10/A03_2021-Injection"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "MEDIUM",
+          "impact": "MEDIUM",
+          "confidence": "MEDIUM",
+          "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+          "vulnerability_class": [
+            "SQL Injection"
+          ],
+          "source": "https://semgrep.dev/r/java.spring.security.audit.spring-sqli.spring-sqli",
+          "shortlink": "https://sg.run/1Z3x"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 3,
+      "level": "warn",
+      "type": "Syntax error",
+      "message": "Syntax error at line jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template2\\js\\data\\city.json:1:\n missing element",
+      "path": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template2\\js\\data\\city.json"
+    },
+    {
+      "code": 2,
+      "level": "warn",
+      "type": "Other syntax error",
+      "message": "Other syntax error at line jeecg-boot\\jeecg-server-cloud\\jeecg-cloud-gateway\\src\\main\\resources\\application.yml:19:\n (approximate error location; error nearby after) error calling parser: found character that cannot start any token character 0 position 0 returned: 0",
+      "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-cloud-gateway\\src\\main\\resources\\application.yml"
+    },
+    {
+      "code": 2,
+      "level": "warn",
+      "type": "Other syntax error",
+      "message": "Other syntax error at line jeecg-boot\\jeecg-server-cloud\\jeecg-demo-cloud-start\\src\\main\\resources\\application.yml:13:\n (approximate error location; error nearby after) error calling parser: found character that cannot start any token character 0 position 0 returned: 0",
+      "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-demo-cloud-start\\src\\main\\resources\\application.yml"
+    },
+    {
+      "code": 2,
+      "level": "warn",
+      "type": "Other syntax error",
+      "message": "Other syntax error at line jeecg-boot\\jeecg-server-cloud\\jeecg-system-cloud-start\\src\\main\\resources\\application.yml:13:\n (approximate error location; error nearby after) error calling parser: found character that cannot start any token character 0 position 0 returned: 0",
+      "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-system-cloud-start\\src\\main\\resources\\application.yml"
+    },
+    {
+      "code": 2,
+      "level": "warn",
+      "type": "Other syntax error",
+      "message": "Other syntax error at line jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-monitor\\src\\main\\resources\\application.yml:22:\n (approximate error location; error nearby after) error calling parser: found character that cannot start any token character 0 position 0 returned: 0",
+      "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-monitor\\src\\main\\resources\\application.yml"
+    },
+    {
+      "code": 2,
+      "level": "warn",
+      "type": "Other syntax error",
+      "message": "Other syntax error at line jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-sentinel\\src\\main\\resources\\application.yml:32:\n (approximate error location; error nearby after) error calling parser: found character that cannot start any token character 0 position 0 returned: 0",
+      "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-sentinel\\src\\main\\resources\\application.yml"
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "jeecgboot-vue3\\index.html",
+            "start": {
+              "line": 12,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 12,
+              "col": 24,
+              "offset": 12
+            }
+          },
+          {
+            "path": "jeecgboot-vue3\\index.html",
+            "start": {
+              "line": 164,
+              "col": 42,
+              "offset": 0
+            },
+            "end": {
+              "line": 164,
+              "col": 54,
+              "offset": 12
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line jeecgboot-vue3\\index.html:12:\n `<%= title %>` was unexpected",
+      "path": "jeecgboot-vue3\\index.html",
+      "spans": [
+        {
+          "file": "jeecgboot-vue3\\index.html",
+          "start": {
+            "line": 12,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 12,
+            "col": 24,
+            "offset": 12
+          }
+        },
+        {
+          "file": "jeecgboot-vue3\\index.html",
+          "start": {
+            "line": 164,
+            "col": 42,
+            "offset": 0
+          },
+          "end": {
+            "line": 164,
+            "col": 54,
+            "offset": 12
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+            "start": {
+              "line": 15,
+              "col": 77,
+              "offset": 0
+            },
+            "end": {
+              "line": 15,
+              "col": 84,
+              "offset": 7
+            }
+          },
+          {
+            "path": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+            "start": {
+              "line": 16,
+              "col": 80,
+              "offset": 0
+            },
+            "end": {
+              "line": 16,
+              "col": 87,
+              "offset": 7
+            }
+          },
+          {
+            "path": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+            "start": {
+              "line": 18,
+              "col": 104,
+              "offset": 0
+            },
+            "end": {
+              "line": 18,
+              "col": 111,
+              "offset": 7
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts:15:\n `=> void` was unexpected",
+      "path": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+      "spans": [
+        {
+          "file": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+          "start": {
+            "line": 15,
+            "col": 77,
+            "offset": 0
+          },
+          "end": {
+            "line": 15,
+            "col": 84,
+            "offset": 7
+          }
+        },
+        {
+          "file": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+          "start": {
+            "line": 16,
+            "col": 80,
+            "offset": 0
+          },
+          "end": {
+            "line": 16,
+            "col": 87,
+            "offset": 7
+          }
+        },
+        {
+          "file": "jeecgboot-vue3\\src\\components\\Loading\\src\\useLoading.ts",
+          "start": {
+            "line": 18,
+            "col": 104,
+            "offset": 0
+          },
+          "end": {
+            "line": 18,
+            "col": 111,
+            "offset": 7
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "jeecgboot-vue3\\src\\utils\\index.ts",
+            "start": {
+              "line": 736,
+              "col": 25,
+              "offset": 0
+            },
+            "end": {
+              "line": 736,
+              "col": 26,
+              "offset": 1
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line jeecgboot-vue3\\src\\utils\\index.ts:736:\n `/` was unexpected",
+      "path": "jeecgboot-vue3\\src\\utils\\index.ts",
+      "spans": [
+        {
+          "file": "jeecgboot-vue3\\src\\utils\\index.ts",
+          "start": {
+            "line": 736,
+            "col": 25,
+            "offset": 0
+          },
+          "end": {
+            "line": 736,
+            "col": 26,
+            "offset": 1
+          }
+        }
+      ]
+    }
+  ],
+  "paths": {
+    "scanned": []
+  },
+  "time": {
+    "rules": [],
+    "rules_parse_time": 1.5415253639221191,
+    "profiling_times": {
+      "config_time": 3.0030555725097656,
+      "core_time": 131.23229122161865,
+      "ignores_time": 0.0004703998565673828,
+      "total_time": 134.2509605884552
+    },
+    "parsing_time": {
+      "total_time": 42.56458282470703,
+      "per_file_time": {
+        "mean": 0.005558185273531865,
+        "std_dev": 0.016751828319363685
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.5168856565439301,
+        "count_ratio": 0.0011752415774353617
+      },
+      "very_slow_files": [
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysBaseApiImpl.java",
+          "ftime": 0.30800890922546387
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysDepartServiceImpl.java",
+          "ftime": 0.37187862396240234
+        },
+        {
+          "fpath": "jeecgboot-vue3\\pnpm-lock.yaml",
+          "ftime": 0.41600704193115234
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "ftime": 0.6294004917144775
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "ftime": 1.008422613143921
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "ftime": 1.3698444366455078
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "ftime": 2.622169017791748
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "ftime": 7.541958570480347
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "ftime": 7.733332633972168
+        }
+      ]
+    },
+    "scanning_time": {
+      "total_time": 433.0482168197632,
+      "per_file_time": {
+        "mean": 0.04877218344630749,
+        "std_dev": 1.491992268240276
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.7143034462170297,
+        "count_ratio": 0.002365131208469422
+      },
+      "very_slow_files": [
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\resources\\static\\generic\\web\\viewer.js",
+          "ftime": 4.390241622924805
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysBaseApiImpl.java",
+          "ftime": 4.53504204750061
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java",
+          "ftime": 5.155391454696655
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "ftime": 7.40095329284668
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "ftime": 17.909603357315063
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "ftime": 22.543607473373413
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "ftime": 49.92553925514221
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-module-system\\jeecg-system-start\\src\\main\\resources\\flyway\\sql\\mysql\\V3.8.0_2__airag_init_db.sql",
+          "ftime": 52.03854441642761
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "ftime": 52.57098388671875
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "ftime": 65.03488850593567
+        }
+      ]
+    },
+    "matching_time": {
+      "total_time": 213.66916155815125,
+      "per_file_and_rule_time": {
+        "mean": 0.02790143138654366,
+        "std_dev": 0.3024056943603026
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.7950362097001741,
+        "count_ratio": 0.024027161138678504
+      },
+      "very_slow_rules_on_files": [
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+          "time": 3.2308082580566406
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "rule_id": "javascript.browser.security.raw-html-concat.raw-html-concat",
+          "time": 3.5047380924224854
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "rule_id": "javascript.aws-lambda.security.tainted-html-string.tainted-html-string",
+          "time": 3.85575270652771
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "rule_id": "javascript.browser.security.raw-html-concat.raw-html-concat",
+          "time": 4.138146877288818
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "rule_id": "javascript.browser.security.raw-html-concat.raw-html-concat",
+          "time": 4.267984867095947
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "rule_id": "typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method",
+          "time": 4.349987030029297
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "rule_id": "javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+          "time": 8.548242807388306
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+          "time": 13.429914236068726
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "rule_id": "javascript.aws-lambda.security.tainted-html-string.tainted-html-string",
+          "time": 21.01767659187317
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+          "time": 38.43316650390625
+        }
+      ]
+    },
+    "tainting_time": {
+      "total_time": 69.86940741539001,
+      "per_def_and_rule_time": {
+        "mean": 0.000834042489320895,
+        "std_dev": 0.0005339978576663937
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.37602780324762164,
+        "count_ratio": 0.001229527765840615
+      },
+      "very_slow_rules_on_defs": [
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "fline": 1,
+          "rule_id": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+          "time": 0.37214088439941406
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "fline": 1,
+          "rule_id": "javascript.aws-lambda.security.tainted-html-string.tainted-html-string",
+          "time": 0.5125939846038818
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "fline": 1,
+          "rule_id": "typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method",
+          "time": 0.657914400100708
+        },
+        {
+          "fpath": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "fline": 1,
+          "rule_id": "typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method",
+          "time": 0.7760379314422607
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "fline": 1,
+          "rule_id": "javascript.express.security.express-insecure-template-usage.express-insecure-template-usage",
+          "time": 0.8372175693511963
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "fline": 1,
+          "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+          "time": 0.8566246032714844
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "fline": 1,
+          "rule_id": "javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+          "time": 0.9767417907714844
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "fline": 1,
+          "rule_id": "typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method",
+          "time": 1.3989684581756592
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "fline": 1,
+          "rule_id": "typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method",
+          "time": 2.067633628845215
+        },
+        {
+          "fpath": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "fline": 1,
+          "rule_id": "typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method",
+          "time": 5.669471502304077
+        }
+      ]
+    },
+    "fixpoint_timeouts": [
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\system\\query\\QueryGenerator.java:254:21 [rules: 1, first: java.spring.security.injection.tainted-sql-string.tainted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\system\\query\\QueryGenerator.java",
+          "start": {
+            "line": 254,
+            "col": 22,
+            "offset": 11546
+          },
+          "end": {
+            "line": 254,
+            "col": 40,
+            "offset": 11564
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\system\\util\\JwtUtil.java:239:22 [rules: 1, first: java.spring.security.injection.tainted-file-path.tainted-file-path]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\system\\util\\JwtUtil.java",
+          "start": {
+            "line": 239,
+            "col": 23,
+            "offset": 7508
+          },
+          "end": {
+            "line": 239,
+            "col": 40,
+            "offset": 7525
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\FillRuleUtil.java:30:25 [rules: 1, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\FillRuleUtil.java",
+          "start": {
+            "line": 30,
+            "col": 26,
+            "offset": 810
+          },
+          "end": {
+            "line": 30,
+            "col": 37,
+            "offset": 821
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\MinioUtil.java:56:25 [rules: 1, first: java.lang.security.audit.formatted-sql-string.formatted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\common\\util\\MinioUtil.java",
+          "start": {
+            "line": 56,
+            "col": 26,
+            "offset": 1341
+          },
+          "end": {
+            "line": 56,
+            "col": 32,
+            "offset": 1347
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\config\\mybatis\\MybatisInterceptor.java:34:15 [rules: 1, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-base-core\\src\\main\\java\\org\\jeecg\\config\\mybatis\\MybatisInterceptor.java",
+          "start": {
+            "line": 34,
+            "col": 16,
+            "offset": 1106
+          },
+          "end": {
+            "line": 34,
+            "col": 25,
+            "offset": 1115
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java:1319:17 [rules: 1, first: java.lang.security.audit.tainted-session-from-http-request.tainted-session-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java",
+          "start": {
+            "line": 1319,
+            "col": 18,
+            "offset": 64787
+          },
+          "end": {
+            "line": 1319,
+            "col": 33,
+            "offset": 64802
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java:1561:17 [rules: 2, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java",
+          "start": {
+            "line": 1561,
+            "col": 18,
+            "offset": 77800
+          },
+          "end": {
+            "line": 1561,
+            "col": 33,
+            "offset": 77815
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java:2407:19 [rules: 1, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\app\\service\\impl\\AiragChatServiceImpl.java",
+          "start": {
+            "line": 2407,
+            "col": 20,
+            "offset": 120623
+          },
+          "end": {
+            "line": 2407,
+            "col": 36,
+            "offset": 120639
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\document\\WebPageParser.java:134:17 [rules: 1, first: java.spring.security.injection.tainted-system-command.tainted-system-command]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\document\\WebPageParser.java",
+          "start": {
+            "line": 134,
+            "col": 18,
+            "offset": 4982
+          },
+          "end": {
+            "line": 134,
+            "col": 35,
+            "offset": 4999
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\service\\impl\\AiragFlowPluginServiceImpl.java:60:32 [rules: 1, first: java.lang.security.audit.formatted-sql-string.formatted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\service\\impl\\AiragFlowPluginServiceImpl.java",
+          "start": {
+            "line": 60,
+            "col": 33,
+            "offset": 2373
+          },
+          "end": {
+            "line": 60,
+            "col": 51,
+            "offset": 2391
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\service\\impl\\AiragMcpServiceImpl.java:116:21 [rules: 1, first: java.spring.security.injection.tainted-sql-string.tainted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\service\\impl\\AiragMcpServiceImpl.java",
+          "start": {
+            "line": 116,
+            "col": 22,
+            "offset": 4656
+          },
+          "end": {
+            "line": 116,
+            "col": 26,
+            "offset": 4660
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\splitter\\CustomDocumentSplitter.java:47:29 [rules: 1, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\llm\\splitter\\CustomDocumentSplitter.java",
+          "start": {
+            "line": 47,
+            "col": 30,
+            "offset": 1102
+          },
+          "end": {
+            "line": 47,
+            "col": 35,
+            "offset": 1107
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\prompts\\service\\impl\\AiragPromptsServiceImpl.java:88:21 [rules: 1, first: java.lang.security.httpservlet-path-traversal.httpservlet-path-traversal]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\prompts\\service\\impl\\AiragPromptsServiceImpl.java",
+          "start": {
+            "line": 88,
+            "col": 22,
+            "offset": 3337
+          },
+          "end": {
+            "line": 88,
+            "col": 38,
+            "offset": 3353
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\wordtpl\\utils\\WordTplUtils.java:175:17 [rules: 1, first: java.spring.security.injection.tainted-sql-string.tainted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\wordtpl\\utils\\WordTplUtils.java",
+          "start": {
+            "line": 175,
+            "col": 18,
+            "offset": 6222
+          },
+          "end": {
+            "line": 175,
+            "col": 36,
+            "offset": 6240
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\wordtpl\\utils\\WordTplUtils.java:447:17 [rules: 2, first: java.lang.security.audit.xss.no-direct-response-writer.no-direct-response-writer]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\wordtpl\\utils\\WordTplUtils.java",
+          "start": {
+            "line": 447,
+            "col": 18,
+            "offset": 20564
+          },
+          "end": {
+            "line": 447,
+            "col": 28,
+            "offset": 20574
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\wordtpl\\utils\\WordTplUtils.java:701:17 [rules: 2, first: java.lang.security.audit.xss.no-direct-response-writer.no-direct-response-writer]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-boot-module-airag\\src\\main\\java\\org\\jeecg\\modules\\airag\\wordtpl\\utils\\WordTplUtils.java",
+          "start": {
+            "line": 701,
+            "col": 18,
+            "offset": 32820
+          },
+          "end": {
+            "line": 701,
+            "col": 36,
+            "offset": 32838
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js:12017:9 [rules: 1, first: javascript.express.security.audit.res-render-injection.res-render-injection]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "start": {
+            "line": 12017,
+            "col": 10,
+            "offset": 310725
+          },
+          "end": {
+            "line": 12017,
+            "col": 25,
+            "offset": 310740
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js:1:0 [rules: 16, first: javascript.express.security.audit.express-ssrf.express-ssrf]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-boot-module\\jeecg-module-demo\\src\\main\\resources\\static\\bigscreen\\template1\\js\\echarts-wordcloud.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\openapi\\controller\\OpenApiController.java:164:21 [rules: 1, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\openapi\\controller\\OpenApiController.java",
+          "start": {
+            "line": 164,
+            "col": 22,
+            "offset": 5690
+          },
+          "end": {
+            "line": 164,
+            "col": 26,
+            "offset": 5694
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\LoginController.java:509:28 [rules: 1, first: java.spring.security.injection.tainted-system-command.tainted-system-command]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\LoginController.java",
+          "start": {
+            "line": 509,
+            "col": 29,
+            "offset": 20429
+          },
+          "end": {
+            "line": 509,
+            "col": 37,
+            "offset": 20437
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysCategoryController.java:273:19 [rules: 3, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysCategoryController.java",
+          "start": {
+            "line": 273,
+            "col": 20,
+            "offset": 11000
+          },
+          "end": {
+            "line": 273,
+            "col": 31,
+            "offset": 11011
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysDepartController.java:700:18 [rules: 1, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysDepartController.java",
+          "start": {
+            "line": 700,
+            "col": 19,
+            "offset": 29097
+          },
+          "end": {
+            "line": 700,
+            "col": 33,
+            "offset": 29111
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysDictController.java:419:36 [rules: 4, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysDictController.java",
+          "start": {
+            "line": 419,
+            "col": 37,
+            "offset": 16270
+          },
+          "end": {
+            "line": 419,
+            "col": 58,
+            "offset": 16291
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysDictController.java:670:18 [rules: 1, first: java.lang.security.httpservlet-path-traversal.httpservlet-path-traversal]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysDictController.java",
+          "start": {
+            "line": 670,
+            "col": 19,
+            "offset": 26864
+          },
+          "end": {
+            "line": 670,
+            "col": 30,
+            "offset": 26875
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserController.java:1305:27 [rules: 1, first: java.spring.security.injection.tainted-sql-string.tainted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserController.java",
+          "start": {
+            "line": 1305,
+            "col": 28,
+            "offset": 59734
+          },
+          "end": {
+            "line": 1305,
+            "col": 40,
+            "offset": 59746
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserController.java:1554:18 [rules: 1, first: java.lang.security.httpservlet-path-traversal.httpservlet-path-traversal]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserController.java",
+          "start": {
+            "line": 1554,
+            "col": 19,
+            "offset": 69532
+          },
+          "end": {
+            "line": 1554,
+            "col": 44,
+            "offset": 69557
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserController.java:1698:27 [rules: 1, first: java.spring.security.injection.tainted-file-path.tainted-file-path]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserController.java",
+          "start": {
+            "line": 1698,
+            "col": 28,
+            "offset": 75699
+          },
+          "end": {
+            "line": 1698,
+            "col": 35,
+            "offset": 75706
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserOnlineController.java:54:41 [rules: 1, first: java.spring.security.audit.spring-sqli.spring-sqli]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\controller\\SysUserOnlineController.java",
+          "start": {
+            "line": 54,
+            "col": 42,
+            "offset": 1811
+          },
+          "end": {
+            "line": 54,
+            "col": 46,
+            "offset": 1815
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysBaseApiImpl.java:1029:25 [rules: 1, first: java.spring.security.audit.spring-sqli.spring-sqli]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysBaseApiImpl.java",
+          "start": {
+            "line": 1029,
+            "col": 26,
+            "offset": 38449
+          },
+          "end": {
+            "line": 1029,
+            "col": 47,
+            "offset": 38470
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysDepartServiceImpl.java:448:34 [rules: 2, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysDepartServiceImpl.java",
+          "start": {
+            "line": 448,
+            "col": 35,
+            "offset": 19598
+          },
+          "end": {
+            "line": 448,
+            "col": 50,
+            "offset": 19613
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysDictServiceImpl.java:908:28 [rules: 1, first: java.lang.security.audit.formatted-sql-string.formatted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysDictServiceImpl.java",
+          "start": {
+            "line": 908,
+            "col": 29,
+            "offset": 37793
+          },
+          "end": {
+            "line": 908,
+            "col": 56,
+            "offset": 37820
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java:148:31 [rules: 1, first: java.spring.security.injection.tainted-system-command.tainted-system-command]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "start": {
+            "line": 148,
+            "col": 32,
+            "offset": 5592
+          },
+          "end": {
+            "line": 148,
+            "col": 45,
+            "offset": 5605
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java:1878:18 [rules: 5, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "start": {
+            "line": 1878,
+            "col": 19,
+            "offset": 75276
+          },
+          "end": {
+            "line": 1878,
+            "col": 32,
+            "offset": 75289
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java:2402:21 [rules: 3, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "start": {
+            "line": 2402,
+            "col": 22,
+            "offset": 97517
+          },
+          "end": {
+            "line": 2402,
+            "col": 35,
+            "offset": 97530
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java:2552:17 [rules: 1, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "start": {
+            "line": 2552,
+            "col": 18,
+            "offset": 106647
+          },
+          "end": {
+            "line": 2552,
+            "col": 36,
+            "offset": 106665
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java:3434:15 [rules: 1, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "start": {
+            "line": 3434,
+            "col": 16,
+            "offset": 151189
+          },
+          "end": {
+            "line": 3434,
+            "col": 35,
+            "offset": 151208
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java:958:13 [rules: 1, first: java.lang.security.audit.tainted-env-from-http-request.tainted-env-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\SysUserServiceImpl.java",
+          "start": {
+            "line": 958,
+            "col": 14,
+            "offset": 38357
+          },
+          "end": {
+            "line": 958,
+            "col": 22,
+            "offset": 38365
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\ThirdAppDingtalkServiceImpl.java:225:16 [rules: 1, first: java.spring.security.audit.spring-sqli.spring-sqli]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\ThirdAppDingtalkServiceImpl.java",
+          "start": {
+            "line": 225,
+            "col": 17,
+            "offset": 10505
+          },
+          "end": {
+            "line": 225,
+            "col": 47,
+            "offset": 10535
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\ThirdAppFeishuServiceImpl.java:568:17 [rules: 1, first: java.lang.security.audit.formatted-sql-string.formatted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\ThirdAppFeishuServiceImpl.java",
+          "start": {
+            "line": 568,
+            "col": 18,
+            "offset": 30738
+          },
+          "end": {
+            "line": 568,
+            "col": 33,
+            "offset": 30753
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\ThirdAppFeishuServiceImpl.java:643:17 [rules: 2, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\service\\impl\\ThirdAppFeishuServiceImpl.java",
+          "start": {
+            "line": 643,
+            "col": 18,
+            "offset": 35265
+          },
+          "end": {
+            "line": 643,
+            "col": 37,
+            "offset": 35284
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\util\\ImportOldUserUtil.java:36:28 [rules: 2, first: java.lang.security.audit.tainted-cmd-from-http-request.tainted-cmd-from-http-request]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\java\\org\\jeecg\\modules\\system\\util\\ImportOldUserUtil.java",
+          "start": {
+            "line": 36,
+            "col": 29,
+            "offset": 1287
+          },
+          "end": {
+            "line": 36,
+            "col": 45,
+            "offset": 1303
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\resources\\static\\generic\\web\\viewer.js:1:0 [rules: 1, first: javascript.express.security.x-frame-options-misconfiguration.x-frame-options-misconfiguration]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-module-system\\jeecg-system-biz\\src\\main\\resources\\static\\generic\\web\\viewer.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-sentinel\\src\\main\\java\\com\\alibaba\\csp\\sentinel\\dashboard\\controller\\gateway\\GatewayFlowRuleController.java:246:41 [rules: 2, first: java.spring.security.audit.spring-sqli.spring-sqli]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-sentinel\\src\\main\\java\\com\\alibaba\\csp\\sentinel\\dashboard\\controller\\gateway\\GatewayFlowRuleController.java",
+          "start": {
+            "line": 246,
+            "col": 42,
+            "offset": 10188
+          },
+          "end": {
+            "line": 246,
+            "col": 56,
+            "offset": 10202
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-sentinel\\src\\main\\java\\com\\alibaba\\csp\\sentinel\\dashboard\\controller\\v2\\FlowControllerV2.java:95:26 [rules: 1, first: java.spring.security.injection.tainted-url-host.tainted-url-host]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-sentinel\\src\\main\\java\\com\\alibaba\\csp\\sentinel\\dashboard\\controller\\v2\\FlowControllerV2.java",
+          "start": {
+            "line": 95,
+            "col": 27,
+            "offset": 3832
+          },
+          "end": {
+            "line": 95,
+            "col": 46,
+            "offset": 3851
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\java\\com\\xxl\\job\\admin\\business\\scheduler\\cron\\CronExpression.java:740:18 [rules: 1, first: java.spring.security.injection.tainted-sql-string.tainted-sql-string]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\java\\com\\xxl\\job\\admin\\business\\scheduler\\cron\\CronExpression.java",
+          "start": {
+            "line": 740,
+            "col": 19,
+            "offset": 28133
+          },
+          "end": {
+            "line": 740,
+            "col": 28,
+            "offset": 28142
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\bootstrap-daterangepicker\\daterangepicker.js:1:0 [rules: 1, first: javascript.express.security.express-insecure-template-usage.express-insecure-template-usage]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\bootstrap-daterangepicker\\daterangepicker.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js:141:253 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "start": {
+            "line": 141,
+            "col": 254,
+            "offset": 70790
+          },
+          "end": {
+            "line": 141,
+            "col": 255,
+            "offset": 70791
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js:1:0 [rules: 13, first: javascript.express.security.audit.express-ssrf.express-ssrf]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js:209:184 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "start": {
+            "line": 209,
+            "col": 185,
+            "offset": 105770
+          },
+          "end": {
+            "line": 209,
+            "col": 186,
+            "offset": 105771
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js:657:506 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "start": {
+            "line": 657,
+            "col": 507,
+            "offset": 339683
+          },
+          "end": {
+            "line": 657,
+            "col": 508,
+            "offset": 339684
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js:657:520 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "start": {
+            "line": 657,
+            "col": 521,
+            "offset": 339697
+          },
+          "end": {
+            "line": 657,
+            "col": 522,
+            "offset": 339698
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js:841:284 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\ckeditor.js",
+          "start": {
+            "line": 841,
+            "col": 285,
+            "offset": 435175
+          },
+          "end": {
+            "line": 841,
+            "col": 286,
+            "offset": 435176
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\plugins\\link\\dialogs\\link.js:1:0 [rules: 1, first: javascript.express.security.injection.raw-html-format.raw-html-format]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\adminlte\\bower_components\\ckeditor\\plugins\\link\\dialogs\\link.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:1687:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 1687,
+            "col": 12,
+            "offset": 67033
+          },
+          "end": {
+            "line": 1687,
+            "col": 19,
+            "offset": 67040
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:1814:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 1814,
+            "col": 12,
+            "offset": 72153
+          },
+          "end": {
+            "line": 1814,
+            "col": 28,
+            "offset": 72169
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:1998:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 1998,
+            "col": 12,
+            "offset": 80126
+          },
+          "end": {
+            "line": 1998,
+            "col": 29,
+            "offset": 80143
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:1:0 [rules: 12, first: javascript.express.security.audit.express-open-redirect.express-open-redirect]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:3108:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 3108,
+            "col": 12,
+            "offset": 127444
+          },
+          "end": {
+            "line": 3108,
+            "col": 30,
+            "offset": 127462
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:5107:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 5107,
+            "col": 12,
+            "offset": 209111
+          },
+          "end": {
+            "line": 5107,
+            "col": 27,
+            "offset": 209126
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:578:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 578,
+            "col": 12,
+            "offset": 23770
+          },
+          "end": {
+            "line": 578,
+            "col": 28,
+            "offset": 23786
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:6823:11 [rules: 1, first: javascript.express.security.cors-misconfiguration.cors-misconfiguration]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 6823,
+            "col": 12,
+            "offset": 276898
+          },
+          "end": {
+            "line": 6823,
+            "col": 24,
+            "offset": 276910
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:8608:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 8608,
+            "col": 12,
+            "offset": 350803
+          },
+          "end": {
+            "line": 8608,
+            "col": 20,
+            "offset": 350811
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js:9151:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\lib\\codemirror.js",
+          "start": {
+            "line": 9151,
+            "col": 12,
+            "offset": 371141
+          },
+          "end": {
+            "line": 9151,
+            "col": 32,
+            "offset": 371161
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\mode\\javascript\\javascript.js:1:0 [rules: 3, first: javascript.express.security.injection.raw-html-format.raw-html-format]",
+        "location": {
+          "path": "jeecg-boot\\jeecg-server-cloud\\jeecg-visual\\jeecg-cloud-xxljob\\src\\main\\resources\\static\\plugins\\codemirror\\mode\\javascript\\javascript.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\Table\\src\\hooks\\useDataSource.ts:220:17 [rules: 1, first: javascript.express.security.cors-misconfiguration.cors-misconfiguration]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\Table\\src\\hooks\\useDataSource.ts",
+          "start": {
+            "line": 220,
+            "col": 18,
+            "offset": 7173
+          },
+          "end": {
+            "line": 220,
+            "col": 23,
+            "offset": 7178
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js:1:0 [rules: 57, first: javascript.express.security.audit.express-ssrf.express-ssrf]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js:1:12008 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "start": {
+            "line": 1,
+            "col": 12009,
+            "offset": 12008
+          },
+          "end": {
+            "line": 1,
+            "col": 12010,
+            "offset": 12009
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js:1:266 [rules: 2, first: javascript.aws-lambda.security.tainted-html-string.tainted-html-string]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "start": {
+            "line": 1,
+            "col": 267,
+            "offset": 266
+          },
+          "end": {
+            "line": 1,
+            "col": 268,
+            "offset": 267
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js:1:27609 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "start": {
+            "line": 1,
+            "col": 27610,
+            "offset": 27609
+          },
+          "end": {
+            "line": 1,
+            "col": 27612,
+            "offset": 27611
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js:1:50099 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\onlinePreview\\open-jssdk.es.js",
+          "start": {
+            "line": 1,
+            "col": 50100,
+            "offset": 50099
+          },
+          "end": {
+            "line": 1,
+            "col": 50101,
+            "offset": 50100
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\DocDesign.ts:90:9 [rules: 1, first: javascript.express.security.require-request.require-request]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\DocDesign.ts",
+          "start": {
+            "line": 90,
+            "col": 10,
+            "offset": 2713
+          },
+          "end": {
+            "line": 90,
+            "col": 21,
+            "offset": 2724
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:10297:2 [rules: 1, first: javascript.express.security.audit.xss.direct-response-write.direct-response-write]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 10297,
+            "col": 3,
+            "offset": 447933
+          },
+          "end": {
+            "line": 10297,
+            "col": 9,
+            "offset": 447939
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:12654:2 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 12654,
+            "col": 3,
+            "offset": 531393
+          },
+          "end": {
+            "line": 12654,
+            "col": 15,
+            "offset": 531405
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:1:0 [rules: 1, first: javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:2781:9 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 2781,
+            "col": 10,
+            "offset": 194541
+          },
+          "end": {
+            "line": 2781,
+            "col": 15,
+            "offset": 194546
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:2962:9 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 2962,
+            "col": 10,
+            "offset": 199908
+          },
+          "end": {
+            "line": 2962,
+            "col": 14,
+            "offset": 199912
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:4097:9 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 4097,
+            "col": 10,
+            "offset": 230834
+          },
+          "end": {
+            "line": 4097,
+            "col": 27,
+            "offset": 230851
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:4840:9 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 4840,
+            "col": 10,
+            "offset": 256238
+          },
+          "end": {
+            "line": 4840,
+            "col": 34,
+            "offset": 256262
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:4842:11 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 4842,
+            "col": 12,
+            "offset": 256344
+          },
+          "end": {
+            "line": 4842,
+            "col": 20,
+            "offset": 256352
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:5045:9 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 5045,
+            "col": 10,
+            "offset": 265164
+          },
+          "end": {
+            "line": 5045,
+            "col": 30,
+            "offset": 265184
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js:6990:9 [rules: 1, first: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\components\\wordtpl\\canvas-editor.js",
+          "start": {
+            "line": 6990,
+            "col": 10,
+            "offset": 334343
+          },
+          "end": {
+            "line": 6990,
+            "col": 16,
+            "offset": 334349
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\utils\\http\\axios\\index.ts:1:0 [rules: 1, first: javascript.express.security.injection.raw-html-format.raw-html-format]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\utils\\http\\axios\\index.ts",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "error_type": "Fixpoint timeout",
+        "severity": "warn",
+        "message": "Fixpoint timeout while performing taint analysis at jeecgboot-vue3\\src\\utils\\index.ts:1:0 [rules: 1, first: javascript.lang.security.detect-eval-with-expression.detect-eval-with-expression]",
+        "location": {
+          "path": "jeecgboot-vue3\\src\\utils\\index.ts",
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          }
+        }
+      }
+    ],
+    "prefiltering": {
+      "project_level_time": 0.0,
+      "file_level_time": 0.0,
+      "rules_with_project_prefilters_ratio": 0.0,
+      "rules_with_file_prefilters_ratio": 0.9731612761172317,
+      "rules_selected_ratio": 0.07117412536271202,
+      "rules_matched_ratio": 0.07117412536271202
+    },
+    "targets": [],
+    "total_bytes": 0,
+    "max_memory_bytes": 5390386560
+  },
+  "engine_requested": "OSS",
+  "skipped_rules": [],
+  "profiling_results": []
+}
