@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.10", "3.12"]
+        python-version: ["3.9", "3.11", "3.12"]
 
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +23,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Syntax check
-        run: python -m py_compile audit.py
+        run: python -m py_compile audit.py tests/check_output.py
 
       - name: Run against sample scan
         run: |
@@ -32,22 +32,8 @@ jobs:
           test -s report.md
           test -f candidates.json
 
-      - name: Assert report structure
-        run: |
-          python - <<'PY'
-          import json, sys
-          with open("candidates.json", encoding="utf-8") as f:
-              data = json.load(f)
-          assert isinstance(data, list), "candidates.json should be a list"
-          assert len(data) > 0, "should produce at least one candidate"
-          for item in data:
-              for key in ("category", "score", "check_id", "path", "line", "source_readable"):
-                  assert key in item, f"missing key: {key}"
-              assert item["score"] in (-1, 0, 1, 2), f"unexpected score: {item['score']}"
-          tiers = {i["score"] for i in data}
-          print("tiers present:", sorted(tiers))
-          print("OK:", len(data), "candidates")
-          PY
+      - name: Assert output structure
+        run: python tests/check_output.py
 
       - name: Check help text
         run: python audit.py --help
