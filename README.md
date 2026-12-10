@@ -1,5 +1,9 @@
 # ai-code-audit
 
+[![CI](https://github.com/HDUwalt/ai-code-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/HDUwalt/ai-code-audit/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 把 SAST 的原始输出，降噪成**能人工复核的候选清单**。
 
 `sast-result → 分级 → 可复核报告`
@@ -46,7 +50,7 @@ Semgrep 在一个三万行的 Java 项目里能给你 300 条命中。其中大�
 只依赖 Python 3.8+，无第三方库。
 
 ```bash
-git clone https://github.com/<your-name>/ai-code-audit.git
+git clone https://github.com/HDUwalt/ai-code-audit.git
 cd ai-code-audit
 python audit.py --help
 ```
